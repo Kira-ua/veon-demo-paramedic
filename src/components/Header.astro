@@ -1,0 +1,34 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { phone, telegram, note } from "../data/site";
+const nav = [
+  ["#catalog", "Каталог"], ["#business", "Для бізнесу"], ["#training", "Навчання"],
+  ["#guides", "Як обрати"], ["#trust", "Про нас"], ["#contacts", "Контакти"],
+];
+---
+<header class="site-header" data-rec="U-R001,U-R012">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Парамедик — на початок сторінки">
+      <img src="/img/logo.webp" width="338" height="50" alt="Парамедик" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      {nav.map(([h, t]) => <a href={h}>{t}</a>)}
+    </nav>
+    <div class="site-header__actions">
+      <FutureLink note={note} class="site-header__search"><Icon name="search" /><span class="visually-hidden">Пошук</span></FutureLink>
+      <a class="site-header__phone" href={phone.tel}><Icon name="phone" /><span class="site-header__phone-text">{phone.text}</span><span class="visually-hidden">Подзвонити</span></a>
+      <a class="btn btn--outline btn--sm site-header__tg" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" size={18} />Telegram</a>
+      <details class="menu">
+        <summary class="menu__btn" aria-label="Меню"><span class="menu__open"><Icon name="menu" size={24} /></span><span class="menu__close"><Icon name="close" size={24} /></span></summary>
+        <div class="menu__panel">
+          <a class="btn btn--action" href={phone.tel}><Icon name="phone" size={18} />Подзвонити</a>
+          <a class="btn btn--outline" href={telegram} target="_blank" rel="noopener"><Icon name="telegram" size={18} />Telegram</a>
+          <nav aria-label="Розділи сторінки (меню)">
+            {nav.map(([h, t]) => <a href={h}>{t}</a>)}
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

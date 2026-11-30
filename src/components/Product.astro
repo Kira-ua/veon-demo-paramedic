@@ -1,0 +1,14 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { note } from "../data/site";
+interface Props { name: string; img: string; alt: string; price?: string; sizes?: string; size?: number; lazy?: boolean; more?: boolean; class?: string; }
+const { name, img, alt, price, sizes = "(min-width: 1100px) 25vw, 50vw", lazy = true, more = true, class: cls, size = 800 } = Astro.props;
+---
+<article class:list={["product", cls]}>
+  <div class="product__photo">
+    <img src={`/img/${img}-480.webp`} srcset={`/img/${img}-480.webp 480w, /img/${img}-800.webp 800w`} sizes={sizes} width={size} height={size} alt={alt} loading={lazy ? "lazy" : undefined} decoding="async" />
+  </div>
+  <h3 class="product__name">{name}</h3>
+  {price && <p class="product__price">{price}</p>}
+  {more && <FutureLink note={note} class="product__more">Детальніше</FutureLink>}
+</article>

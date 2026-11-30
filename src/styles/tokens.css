@@ -1,0 +1,52 @@
+/* Hallmark · shape: пари «товар + знання» · genre: modern-minimal · theme: custom · job: buy · idea: "Кожна річ у парі зі знанням, як нею врятувати життя" · vibe: "медична точність, спокій, синій і дія"
+ * paper: #FFFFFF · accent: #FF5000 · display: Geologica · body: IBM Plex Sans · hero: три зони — текст / IFAK на білому / синє поле знання · nav: шапка магазину, номер справа · footer: ink, контакти за призначенням · imagery: client photos · signature: синя колонка знання поруч із кожним товаром
+ * axes: light/geometric-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, фото товарів ≤1080px, показані без рамок на білому */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+
+/* Fonts: self-hosted, subset (cyrillic + latin), font-display: swap */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2-variations"), url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/geologica-latin-wght-normal.woff2") format("woff2-variations"), url("/fonts/geologica-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-sans-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/ibm-plex-sans-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geologica Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Plex Fallback"; src: local("Arial"); size-adjust: 100%; ascent-override: 100%; descent-override: 26%; line-gap-override: 0%; }
+
+:root {
+  /* colour */
+  --color-bg: #FFFFFF;
+  --color-text: #14215A;          /* ink, also the knowledge field */
+  --color-brand: #3958B0;
+  --color-accent: #FF5000;        /* action only; text on it is ink */
+  --color-accent-hover: #E64800;
+  --color-surface: #EEF1F7;
+  --color-muted: #556080;
+  --color-on-ink: #FFFFFF;
+  --color-on-ink-muted: #C8D3F2;
+  --color-line: #D5DBEA;
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Plex Fallback", system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 1.2rem + 5.3vw, 4.75rem);
+  --fs-section: clamp(2rem, 1.5rem + 1.9vw, 3rem);
+  --fs-index: clamp(1.5rem, 1.1rem + 1.15vw, 2.25rem);
+  --fs-title: clamp(1.125rem, 1.07rem + .2vw, 1.25rem);
+  --fs-body: clamp(1rem, .96rem + .15vw, 1.0625rem);
+  --fs-small: .875rem;
+  /* spacing 4/8 */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px; --sp-11: 160px;
+  --sec: clamp(64px, 5vw + 32px, 144px);
+  --sec-tight: clamp(56px, 3vw + 32px, 96px);
+  --gap: clamp(16px, 1.2vw + 8px, 24px);
+  --radius: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --space: clamp(20px, 0.9rem + 3.2vw, 64px);
+  --container: 1360px;
+  --header-h: 64px;
+}
+@media (min-width: 1100px) { :root { --header-h: 80px; } }
