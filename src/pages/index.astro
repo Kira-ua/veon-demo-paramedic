@@ -7,6 +7,7 @@ import Icon from "../components/Icon.astro";
 import FutureLink from "../components/FutureLink.astro";
 import "../styles/home.css";
 import { phone, corp, telegram, socials, emails, note, yt, products as P, videos, video } from "../data/site";
+const B = import.meta.env.BASE_URL;
 
 const title = "Аптечки, турнікети та тактична медицина — інтернет-магазин Парамедик";
 const description = "Аптечки власного виробництва, оригінальні турнікети та засоби тактичної медицини. Доставка по Україні за 1–2 дні, оплата онлайн або при отриманні, навчання першої допомоги.";
@@ -37,9 +38,9 @@ const situations = [
 ---
 <Base lang="uk" title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ibm-plex-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/img/logo.png" />
+    <link rel="preload" href={`${B}fonts/geologica-cyrillic-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${B}fonts/ibm-plex-sans-cyrillic-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${B}img/logo.png`} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
   </Fragment>
   <Header slot="header" />
@@ -63,7 +64,7 @@ const situations = [
         </ul>
       </div>
       <figure class="hero__product">
-        <img src="/img/ifak-800.webp" srcset="/img/ifak-480.webp 480w, /img/ifak-800.webp 800w" sizes="(min-width: 1100px) 28vw, (min-width: 700px) 45vw, 100vw" width="800" height="800" alt="Набір PARAMEDIC IFAK Basic" fetchpriority="high" decoding="async" />
+        <img src={`${B}img/ifak-800.webp`} srcset={`${B}img/ifak-480.webp 480w, ${B}img/ifak-800.webp 800w`} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 45vw, 100vw" width="800" height="800" alt="Набір PARAMEDIC IFAK Basic" fetchpriority="high" decoding="async" />
         <figcaption><span class="hero__pname">Набір PARAMEDIC IFAK (Basic)</span><span class="hero__price">2 910 грн</span></figcaption>
       </figure>
       <div class="hero__field on-ink">
@@ -103,7 +104,7 @@ const situations = [
               )}
               {s.id === "company" && (
                 <article class="product pair__company">
-                  <div class="product__photo"><img src="/img/enterprise.webp" width="228" height="228" alt="Аптечка для підприємства" loading="lazy" decoding="async" /></div>
+                  <div class="product__photo"><img src={`${B}img/enterprise.webp`} width="228" height="228" alt="Аптечка для підприємства" loading="lazy" decoding="async" /></div>
                   <h3 class="product__name">Аптечка для підприємства (завод, пошта, ресторан, офіс)</h3>
                   <p class="pair__hint">Ціну та комплектацію уточнюйте за телефоном.</p>
                 </article>
@@ -188,7 +189,7 @@ const situations = [
       <div class="own__refill">
         {[["3667", "Refill: масивна кровотеча"], ["3668", "Refill: дрібні травми"], ["3663", "Refill: протиопікове"], ["3665", "Refill: іммобілізація"]].map(([n, t], i) => (
           <figure class="refill" data-reveal style={`--reveal-delay:${i * 60}ms`}>
-            <img src={`/img/refill-${n}.webp`} width="228" height="228" alt={t} loading="lazy" decoding="async" />
+            <img src={`${B}img/refill-${n}.webp`} width="228" height="228" alt={t} loading="lazy" decoding="async" />
             <figcaption>{t}</figcaption>
           </figure>
         ))}
@@ -284,7 +285,7 @@ const situations = [
 
   <footer slot="footer" class="site-footer on-ink">
     <div class="container footer__grid">
-      <a href="#top" class="footer__logo" aria-label="Парамедик — на початок сторінки"><img src="/img/logo-white.svg" width="280" height="40" alt="Парамедик" loading="lazy" /></a>
+      <a href="#top" class="footer__logo" aria-label="Парамедик — на початок сторінки"><img src={`${B}img/logo-white.svg`} width="280" height="40" alt="Парамедик" loading="lazy" /></a>
       <ul class="footer__links">
         {["Каталог", "Доставка і оплата", "Повернення", "Публічна оферта", "Політика конфіденційності", "Продавцям"].map((t) => <li><FutureLink note={note}>{t}</FutureLink></li>)}
       </ul>
